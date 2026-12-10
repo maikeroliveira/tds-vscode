@@ -36,6 +36,7 @@ import { showWelcomePage } from "./welcome/welcomePage";
 import showInclude from "./include/include";
 import showWSPage from "./WebService/generateWS";
 import launcherConfig from "./launcher/launcherConfiguration";
+import { registerWebEnvironments } from "./launcher/web";
 import { onCaptureLoggers, offCaptureLoggers } from "./loggerCapture/logger";
 import tdsReplayLauncherConfig from "./launcher/tdsReplay/tdsReplayLauncherConfig";
 import {
@@ -480,6 +481,9 @@ export async function activate(context: ExtensionContext) {
     "totvs-developer-studio.tdsreplay.configure.launcher",
     () => tdsReplayLauncherConfig.show(context)
   );
+
+  // Registra a view e os comandos dos ambientes de depuração web
+  registerWebEnvironments(context);
 
   //inicializa items da barra de status.
   initStatusBarItems(context);

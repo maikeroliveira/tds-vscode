@@ -232,5 +232,12 @@
   "tds.package.tdsreplay.selectedSources": "Filtro de fuentes que se aplicará a la línea de tiempo.",
   "tds.package.tdsreplay.snippet": "Nueva configuración para depurar un archivo de TDS Replay.",
   "tds.package.debug.smartclientUrl.deprecation": "Informe solo bajo orientación. Si no se informa, la URL se compondrá con los parámetros de la conexión actual con el servidor.",
-  "tds.package.debug.ignoreFiles": "Hace que el depurador ignore los eventos de parada en archivos no encontrados en el área de trabajo"
+  "tds.package.debug.ignoreFiles": "Hace que el depurador ignore los eventos de parada en archivos no encontrados en el área de trabajo",
+  "tds.package.webEnvironments.add": "Agregar entorno de depuración web",
+  "tds.package.webEnvironments.edit": "Modificar entorno de depuración web",
+  "tds.package.webEnvironments.remove": "Eliminar entorno de depuración web",
+  "tds.package.webEnvironments.debug": "Seleccionar entorno de depuración web y depurar",
+  "tds.package.webEnvironments.view": "Entornos de Depuración Web",
+  "tds.package.webEnvironments.welcome": "Ningún entorno de depuración web registrado.\n[Agregar entorno](command:totvs-developer-studio.webEnvironments.add)",
+  "tds.package.web.selectEnvironmentOnF5": "Si está habilitado, F5 pregunta qué entorno de depuración web (launch.json) iniciar, en lugar del último utilizado."
 }

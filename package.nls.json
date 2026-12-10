@@ -232,5 +232,12 @@
   "tds.package.tdsreplay.selectedSources": "Source filter to be applied to the timeline.",
   "tds.package.tdsreplay.snippet": "A new configuration for debugging a TDS Replay file.",
   "tds.package.debug.smartclientUrl.deprecation": "Enter only under guidance. When not informed, the URL is assembled using the current server connection parameters.",
-  "tds.package.debug.ignoreFiles": "Makes the debugger ignore break events in files not found in the workspace"
+  "tds.package.debug.ignoreFiles": "Makes the debugger ignore break events in files not found in the workspace",
+  "tds.package.webEnvironments.add": "Add web debug environment",
+  "tds.package.webEnvironments.edit": "Edit web debug environment",
+  "tds.package.webEnvironments.remove": "Delete web debug environment",
+  "tds.package.webEnvironments.debug": "Select web debug environment and debug",
+  "tds.package.webEnvironments.view": "Web Debug Environments",
+  "tds.package.webEnvironments.welcome": "No web debug environment registered.\n[Add environment](command:totvs-developer-studio.webEnvironments.add)",
+  "tds.package.web.selectEnvironmentOnF5": "When enabled, F5 asks which web debug environment (launch.json) to start, instead of the last one used."
 }

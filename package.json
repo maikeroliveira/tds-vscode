@@ -589,6 +589,11 @@
           },
           "description": "%tds.package.web-agent.arguments%"
         },
+        "totvsLanguageServer.web.selectEnvironmentOnF5": {
+          "type": "boolean",
+          "default": false,
+          "description": "%tds.package.web.selectEnvironmentOnF5%"
+        },
         "totvsLanguageServer.web.navigator": {
           "type": "string",
           "default": "",
@@ -1181,6 +1186,30 @@
         "category": "TOTVS"
       },
       {
+        "command": "totvs-developer-studio.webEnvironments.add",
+        "title": "%tds.package.webEnvironments.add%",
+        "category": "TOTVS",
+        "icon": "$(add)"
+      },
+      {
+        "command": "totvs-developer-studio.webEnvironments.edit",
+        "title": "%tds.package.webEnvironments.edit%",
+        "category": "TOTVS",
+        "icon": "$(edit)"
+      },
+      {
+        "command": "totvs-developer-studio.webEnvironments.remove",
+        "title": "%tds.package.webEnvironments.remove%",
+        "category": "TOTVS",
+        "icon": "$(trash)"
+      },
+      {
+        "command": "totvs-developer-studio.webEnvironments.debug",
+        "title": "%tds.package.webEnvironments.debug%",
+        "category": "TOTVS",
+        "icon": "$(debug-start)"
+      },
+      {
         "command": "totvs-developer-studio.getProgramName",
         "title": "%tds.package.getProgramName.title%",
         "description": "%tds.package.getProgramName.description%"
@@ -1442,6 +1471,11 @@
       }
     ],
     "keybindings": [
+      {
+        "command": "totvs-developer-studio.webEnvironments.debug",
+        "key": "f5",
+        "when": "!inDebugMode && config.totvsLanguageServer.web.selectEnvironmentOnF5 && totvs-developer-studio.hasWebEnvironments"
+      },
       {
         "command": "totvs-developer-studio.rebuild.file",
         "key": "ctrl+f9",
@@ -1937,6 +1971,14 @@
       ]
     },
     "views": {
+      "debug": [
+        {
+          "id": "totvs-developer-studio.webEnvironments",
+          "name": "%tds.package.webEnvironments.view%",
+          "icon": "$(globe)",
+          "visibility": "visible"
+        }
+      ],
       "totvs-plataform": [
         {
           "id": "totvs_server",
@@ -1945,6 +1987,12 @@
         }
       ]
     },
+    "viewsWelcome": [
+      {
+        "view": "totvs-developer-studio.webEnvironments",
+        "contents": "%tds.package.webEnvironments.welcome%"
+      }
+    ],
     "submenus": [
       {
         "id": "totvs-developer-studio.cst.submenu",
@@ -2037,6 +2085,36 @@
         }
       ],
       "view/item/context": [
+        {
+          "command": "totvs-developer-studio.webEnvironments.debug",
+          "when": "view == totvs-developer-studio.webEnvironments && viewItem == webEnvironment",
+          "group": "inline@1"
+        },
+        {
+          "command": "totvs-developer-studio.webEnvironments.edit",
+          "when": "view == totvs-developer-studio.webEnvironments && viewItem == webEnvironment",
+          "group": "inline@2"
+        },
+        {
+          "command": "totvs-developer-studio.webEnvironments.remove",
+          "when": "view == totvs-developer-studio.webEnvironments && viewItem == webEnvironment",
+          "group": "inline@3"
+        },
+        {
+          "command": "totvs-developer-studio.webEnvironments.debug",
+          "when": "view == totvs-developer-studio.webEnvironments && viewItem == webEnvironment",
+          "group": "webEnvironment@1"
+        },
+        {
+          "command": "totvs-developer-studio.webEnvironments.edit",
+          "when": "view == totvs-developer-studio.webEnvironments && viewItem == webEnvironment",
+          "group": "webEnvironment@2"
+        },
+        {
+          "command": "totvs-developer-studio.webEnvironments.remove",
+          "when": "view == totvs-developer-studio.webEnvironments && viewItem == webEnvironment",
+          "group": "webEnvironment@3"
+        },
         {
           "command": "totvs-developer-studio.connect",
           "when": "view == totvs_server && viewItem == serverItemNotConnected",
@@ -2185,6 +2263,11 @@
       ],
       "view/title": [
         {
+          "command": "totvs-developer-studio.webEnvironments.add",
+          "when": "view == totvs-developer-studio.webEnvironments",
+          "group": "navigation"
+        },
+        {
           "command": "totvs-developer-studio.add",
           "when": "view == totvs_server",
           "group": "navigation"
@@ -2201,6 +2284,22 @@
         }
       ],
       "commandPalette": [
+        {
+          "command": "totvs-developer-studio.webEnvironments.add",
+          "when": "false"
+        },
+        {
+          "command": "totvs-developer-studio.webEnvironments.edit",
+          "when": "false"
+        },
+        {
+          "command": "totvs-developer-studio.webEnvironments.remove",
+          "when": "false"
+        },
+        {
+          "command": "totvs-developer-studio.webEnvironments.debug",
+          "when": "false"
+        },
         {
           "command": "totvs-developer-studio.selectRpoToken"
         },

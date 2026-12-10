@@ -232,5 +232,12 @@
   "tds.package.tdsreplay.selectedSources": "Фильтр исходных файлов для временной шкалы.",
   "tds.package.tdsreplay.snippet": "Новая конфигурация для отладки файла TDS Replay.",
   "tds.package.debug.smartclientUrl.deprecation": "Указывайте только по рекомендации. Если не указано, URL будет составлен из параметров текущего подключения к серверу.",
-  "tds.package.debug.ignoreFiles": "Отладчик игнорирует события остановки в файлах, не найденных в рабочей области"
+  "tds.package.debug.ignoreFiles": "Отладчик игнорирует события остановки в файлах, не найденных в рабочей области",
+  "tds.package.webEnvironments.add": "Добавить среду веб-отладки",
+  "tds.package.webEnvironments.edit": "Изменить среду веб-отладки",
+  "tds.package.webEnvironments.remove": "Удалить среду веб-отладки",
+  "tds.package.webEnvironments.debug": "Выбрать среду веб-отладки и начать отладку",
+  "tds.package.webEnvironments.view": "Среды веб-отладки",
+  "tds.package.webEnvironments.welcome": "Нет зарегистрированных сред веб-отладки.\n[Добавить среду](command:totvs-developer-studio.webEnvironments.add)",
+  "tds.package.web.selectEnvironmentOnF5": "Если включено, F5 спрашивает, какую среду веб-отладки (launch.json) запустить, вместо последней использованной."
 }

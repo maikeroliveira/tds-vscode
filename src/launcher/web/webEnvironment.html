@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="Content-Security-Policy"
+    content="default-src 'none'; style-src 'nonce-${d.nonce}'; script-src 'nonce-${d.nonce}';">
+  <title>${d.t.title}</title>
+  <style nonce="${d.nonce}">
+    body { font-family: var(--vscode-font-family); color: var(--vscode-foreground);
+      font-size: var(--vscode-font-size); max-width: 720px; padding: 0 16px 24px; }
+    fieldset, details { border: 1px solid var(--vscode-widget-border, #ccc); border-radius: 4px;
+      margin: 0 0 14px; padding: 10px 14px; }
+    legend, summary { font-weight: 600; }
+    summary { cursor: pointer; }
+    label { display: block; margin: 8px 0 3px; }
+    label.check { margin: 5px 0; }
+    input[type=text], textarea, select { box-sizing: border-box; width: 100%; padding: 4px 6px; font: inherit;
+      color: var(--vscode-input-foreground); background: var(--vscode-input-background);
+      border: 1px solid var(--vscode-input-border, #bbb); }
+    small { display: block; opacity: .75; }
+    .check small { display: inline; }
+    .row { display: flex; gap: 6px; margin-top: 4px; }
+    button { padding: 5px 14px; border: 0; cursor: pointer; white-space: nowrap;
+      color: var(--vscode-button-foreground); background: var(--vscode-button-background); }
+    button.secondary { color: var(--vscode-button-secondaryForeground);
+      background: var(--vscode-button-secondaryBackground); }
+    .error { color: var(--vscode-errorForeground); }
+    [hidden] { display: none; }
+  </style>
+</head>
+
+<body>
+  <h2 id="heading">${d.t.title}</h2>
+  <form id="form" novalidate>
+    <fieldset>
+      <legend>${d.t.identification}</legend>
+      <label for="name">${d.t.name}</label>
+      <input type="text" id="name">
+      <small>${d.t.nameHelp}</small>
+      <div class="error" data-error="name"></div>
+
+      <label for="program">${d.t.program}</label>
+      <input type="text" id="program">
+      <small>${d.t.programHelp}</small>
+
+      <label for="programArguments">${d.t.programArguments}</label>
+      <textarea id="programArguments" rows="2" spellcheck="false"></textarea>
+      <small>${d.t.onePerLine}</small>
+    </fieldset>
+
+    <fieldset>
+      <legend>${d.t.webAgent}</legend>
+      <label class="check"><input type="radio" name="mode-webAgent" value="default" checked>
+        ${d.t.default} <small>${d.t.webAgentDefault}</small></label>
+      <label class="check"><input type="radio" name="mode-webAgent" value="other"> ${d.t.informPath}</label>
+      <div id="block-webAgent">
+        <div class="row">
+          <input type="text" id="webAgent" list="used-webAgent" placeholder="${d.t.fullPath}">
+          <button type="button" class="secondary" data-browse="webAgent">${d.t.browse}</button>
+        </div>
+        <datalist id="used-webAgent"></datalist>
+        <div class="error" data-error="webAgent"></div>
+      </div>
+      <label for="webAgentArguments">${d.t.arguments}</label>
+      <textarea id="webAgentArguments" rows="2" spellcheck="false"></textarea>
+      <small>${d.t.onePerLine}</small>
+    </fieldset>
+
+    <fieldset>
+      <legend>${d.t.browser}</legend>
+      <label class="check"><input type="radio" name="mode-webNavigator" value="default" checked>
+        ${d.t.default} <small>${d.t.browserDefault}</small></label>
+      <label class="check"><input type="radio" name="mode-webNavigator" value="detected">
+        ${d.t.detectedBrowser}</label>
+      <div id="detected-webNavigator"><select id="list-webNavigator"></select></div>
+      <small id="none-webNavigator" hidden>${d.t.noBrowserDetected}</small>
+      <label class="check"><input type="radio" name="mode-webNavigator" value="other"> ${d.t.informPath}</label>
+      <div id="block-webNavigator">
+        <div class="row">
+          <input type="text" id="webNavigator" list="used-webNavigator" placeholder="${d.t.fullPath}">
+          <button type="button" class="secondary" data-browse="webNavigator">${d.t.browse}</button>
+        </div>
+        <datalist id="used-webNavigator"></datalist>
+        <div class="error" data-error="webNavigator"></div>
+      </div>
+      <div id="block-webArguments">
+        <label for="webArguments">${d.t.arguments}</label>
+        <textarea id="webArguments" rows="2" spellcheck="false"></textarea>
+        <small>${d.t.browserArgumentsHelp}</small>
+      </div>
+    </fieldset>
+
+    <fieldset>
+      <legend>${d.t.options}</legend>
+      <label class="check"><input type="checkbox" id="isMultiSession"> ${d.t.multiSession}</label>
+      <label class="check"><input type="checkbox" id="enableTableSync"> ${d.t.tableSync}</label>
+      <label class="check"><input type="checkbox" id="enableMultiThread"> ${d.t.multiThread}</label>
+      <label class="check"><input type="checkbox" id="writeLog"> ${d.t.writeLog}</label>
+      <small>${d.t.logWarning}</small>
+      <div id="block-logFile">
+        <label for="logFile">${d.t.logFile}</label>
+        <input type="text" id="logFile">
+      </div>
+    </fieldset>
+
+    <details>
+      <summary>${d.t.advanced}</summary>
+      <label class="check"><input type="checkbox" id="enableProfile"> ${d.t.profile}</label>
+      <label class="check"><input type="checkbox" id="isAccessibilityMode"> ${d.t.accessibility}</label>
+      <label class="check"><input type="checkbox" id="doNotShowSplash"> ${d.t.splash}</label>
+      <label class="check"><input type="checkbox" id="ignoreFiles"> ${d.t.ignoreFiles}</label>
+      <label class="check"><input type="checkbox" id="trace"> ${d.t.trace}</label>
+      <label class="check"><input type="checkbox" id="charDetails"> ${d.t.charDetails}</label>
+      <label for="language">${d.t.language}</label>
+      <select id="language">
+        <option value="">${d.t.default}</option>
+        <option value="por">${d.t.langPT}</option>
+        <option value="spa">${d.t.langES}</option>
+        <option value="eng">${d.t.langEN}</option>
+        <option value="rus">${d.t.langRU}</option>
+      </select>
+      <label for="cwb">${d.t.cwb}</label>
+      <input type="text" id="cwb">
+      <label for="startJobList">startJobList</label>
+      <textarea id="startJobList" rows="2" spellcheck="false"></textarea>
+      <small>${d.t.onePerLine}</small>
+      <label for="startJobNowList">startJobNowList</label>
+      <textarea id="startJobNowList" rows="2" spellcheck="false"></textarea>
+      <small>${d.t.onePerLine}</small>
+      <label for="waitForAttach">waitForAttach</label>
+      <input type="text" id="waitForAttach">
+      <small>${d.t.waitForAttachHelp}</small>
+      <div class="error" data-error="waitForAttach"></div>
+      <label for="smartclientUrl">${d.t.smartclientUrl}</label>
+      <input type="text" id="smartclientUrl">
+      <small>${d.t.smartclientUrlHelp}</small>
+    </details>
+
+    <div class="row">
+      <button type="submit">${d.t.save}</button>
+      <button type="button" class="secondary" id="cancel">${d.t.cancel}</button>
+    </div>
+  </form>
+
+  <script nonce="${d.nonce}">
+    (function () {
+      const vscode = acquireVsCodeApi();
+      const $ = (id) => document.getElementById(id);
+      const DEFAULT_LOG = "${d.defaultLogFile}";
+      const MESSAGES = ${d.errorMessages};
+      const external = ["webAgent", "webNavigator"];
+      let form = {};
+
+      const mode = (id) => document.querySelector('input[name="mode-' + id + '"]:checked').value;
+      const setMode = (id, value) => {
+        document.querySelector('input[name="mode-' + id + '"][value="' + value + '"]').checked = true;
+      };
+
+      function refresh() {
+        external.forEach((id) => { $("block-" + id).hidden = mode(id) !== "other"; });
+        $("detected-webNavigator").hidden = mode("webNavigator") !== "detected";
+        // TDS only accepts browser arguments when the browser is informed.
+        $("block-webArguments").hidden = mode("webNavigator") === "default";
+        $("block-logFile").hidden = !$("writeLog").checked;
+        if ($("writeLog").checked && !$("logFile").value) { $("logFile").value = DEFAULT_LOG; }
+      }
+
+      function fill(message) {
+        form = message.form;
+        $("heading").textContent = message.title;
+        for (const [key, value] of Object.entries(form)) {
+          const el = $(key);
+          if (!el) { continue; }
+          if (el.type === "checkbox") { el.checked = value; } else { el.value = value; }
+        }
+        for (const [key, values] of Object.entries(message.used)) {
+          $("used-" + key).replaceChildren(...values.map((v) => new Option(v, v)));
+        }
+        external.forEach((id) => setMode(id, form[id] ? "other" : "default"));
+        const list = $("list-webNavigator");
+        list.replaceChildren(...message.browsers.map((b) => new Option(b.name + " (" + b.path + ")", b.path)));
+        $("none-webNavigator").hidden = message.browsers.length > 0;
+        document.querySelector('input[name="mode-webNavigator"][value="detected"]').disabled = !message.browsers.length;
+        // A saved path matching a detected browser comes back selected in the list.
+        const same = message.browsers.find((b) => b.path.toLowerCase() === form.webNavigator.toLowerCase());
+        if (same) { list.value = same.path; setMode("webNavigator", "detected"); }
+        $("writeLog").checked = !!form.logFile;
+        refresh();
+      }
+
+      function collect() {
+        const data = { ...form };
+        for (const key of Object.keys(data)) {
+          const el = $(key);
+          if (el) { data[key] = el.type === "checkbox" ? el.checked : el.value; }
+        }
+        external.forEach((id) => {
+          if (mode(id) === "default") { data[id] = ""; }
+          if (mode(id) === "detected") { data[id] = $("list-" + id).value; }
+        });
+        if (!data.webNavigator) { data.webArguments = ""; }
+        if (!$("writeLog").checked) { data.logFile = ""; }
+        return data;
+      }
+
+      function showErrors(errors) {
+        document.querySelectorAll("[data-error]").forEach((el) => {
+          const code = errors[el.dataset.error];
+          el.textContent = code ? (MESSAGES[code] || code) : "";
+        });
+        const first = Object.keys(errors)[0];
+        if (first) {
+          const el = $(first);
+          const group = el.closest("details");
+          if (group) { group.open = true; }
+          el.focus();
+        }
+      }
+
+      window.addEventListener("message", ({ data }) => {
+        if (data.command === "load") { fill(data); }
+        if (data.command === "errors") { showErrors(data.errors); }
+        if (data.command === "path") { $(data.field).value = data.path; }
+      });
+      document.addEventListener("change", refresh);
+      document.querySelectorAll("[data-browse]").forEach((button) => button.addEventListener("click",
+        () => vscode.postMessage({ command: "browse", field: button.dataset.browse })));
+      $("cancel").addEventListener("click", () => vscode.postMessage({ command: "cancel" }));
+      $("form").addEventListener("submit", (e) => {
+        e.preventDefault();
+        const data = collect();
+        const missing = external.filter((id) => mode(id) === "other" && !data[id].trim());
+        if (missing.length) {
+          showErrors(Object.fromEntries(missing.map((id) => [id, "pathRequired"])));
+          return;
+        }
+        vscode.postMessage({ command: "save", form: data });
+      });
+      vscode.postMessage({ command: "ready" });
+    })();
+  </script>
+</body>
+
+</html>
