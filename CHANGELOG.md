@@ -17,6 +17,14 @@ Essas extensões não são mais necessária e seu uso foi descontinuado, pois su
 
 ### Novidades
 
+#### Ambientes de depuração web
+
+Nova visão `Ambientes de Depuração Web` na aba `Run and Debug`, para cadastrar, alterar, excluir e depurar ambientes (configurações `totvs_language_web_debug` do `launch.json`), cada um com seu próprio _web-agent_ e navegador. Veja [Ambientes de depuração web](docs/debugger.md#ambientes-de-depuração-web).
+
+Os atributos `webAgent` e `web-agent.arguments` passam a ser declarados no esquema do `launch.json`, eliminando o aviso `Property webAgent is not allowed`. Relacionado a [#1412](https://github.com/totvs/tds-vscode/issues/1412).
+
+Com a nova configuração `totvsLanguageServer.web.selectEnvironmentOnF5` (padrão `false`), a tecla `F5` pergunta qual ambiente iniciar.
+
 #### Servidor TOTVS MCP
 
 Implementação do _TOTVS MCP_, um servidor [MCP](docs/mcp.md) (_Model Context Protocol_) embutido na extensão, que permite aos assistentes de IA (GitHub Copilot, Kiro etc.) operar sobre os fontes e o ambiente conectado, usando linguagem natural.

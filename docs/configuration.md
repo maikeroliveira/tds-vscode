@@ -63,6 +63,7 @@ Extensões permitidas padrão:
 | `totvsLanguageServer.web.navigator`       | string  | `""`    | Navegador da Web (depuração com SmartClientHtml).   |
 | `totvsLanguageServer.web.arguments`       | array   | `[]`    | Argumentos para navegador web.                      |
 | `totvsLanguageServer.web.open.external`   | boolean | `false` | Não mostrar aviso de abertura de navegador externo. |
+| `totvsLanguageServer.web.selectEnvironmentOnF5` | boolean | `false` | `F5` pergunta qual [ambiente de depuração web](debugger.md#ambientes-de-depuração-web) iniciar. |
 
 ### Editor
 

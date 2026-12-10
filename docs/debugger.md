@@ -220,6 +220,29 @@ A diferença será que ao invés de abrir o Smartclient desktop, será aberta a 
 
 O restante será basicamente o mesmo, respeitando os pontos de paradas e exibindo as informações fornecidas pelo _appServer_.
 
+## Ambientes de depuração web
+
+Cada ambiente é uma configuração `totvs_language_web_debug` do `launch.json`, com seu próprio _web-agent_ e navegador. Isso permite alternar entre ambientes (ex.: `(DEV12)`, `(HML)`) sem alterar as configurações globais de `totvsLanguageServer.web-agent.agent` e `totvsLanguageServer.web.navigator`.
+
+Na visão `Ambientes de Depuração Web`, da aba `Run and Debug`, é possível incluir, alterar, excluir e iniciar a depuração de um ambiente, sem editar o `launch.json` manualmente. A tela de cadastro identifica os navegadores instalados no computador (Windows) e permite informar o caminho de outro executável.
+
+Os atributos gravados são os mesmos que podem ser informados diretamente no `launch.json`:
+
+| Atributo               | Tipo   | Descrição                                                  |
+| ---------------------- | ------ | ---------------------------------------------------------- |
+| `webAgent`             | string | Executável do _web-agent_ deste ambiente.                  |
+| `web-agent.arguments`  | array  | Argumentos extras do _web-agent_.                          |
+| `webNavigator`         | string | Navegador deste ambiente.                                  |
+| `web.arguments`        | array  | Argumentos do navegador (requer `webNavigator` informado). |
+
+Para cada atributo, a precedência é: configuração do `launch.json`, depois a configuração `totvsLanguageServer` correspondente e, por fim, o padrão da instalação.
+
+> O servidor e o ambiente utilizados na depuração são os da conexão ativa no TDS, e não do `launch.json`. Confira o servidor conectado antes de iniciar.
+
+Com `totvsLanguageServer.web.selectEnvironmentOnF5` ligado, a tecla `F5` pergunta qual ambiente iniciar.
+
+> O arquivo de log (`logFile`) contém o _token_ da sessão do servidor. Não o compartilhe nem o versione.
+
 ## Depuração de serviços (_jobs_)
 
 | A principal característica de um serviço, é que a sua execução não esta diretamente relacionada a interface com o usuário (_SmartClient_) e normalmente, é executado em segundo plano pelo _appServer_.
