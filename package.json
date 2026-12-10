@@ -1800,6 +1800,19 @@
                 },
                 "description": "%tds.package.web.arguments%"
               },
+              "webAgent": {
+                "type": "string",
+                "description": "%tds.package.web-agent.agent.debug%",
+                "default": ""
+              },
+              "web-agent.arguments": {
+                "type": "array",
+                "default": [],
+                "items": {
+                  "type": "string"
+                },
+                "description": "%tds.package.web-agent.arguments%"
+              },
               "enableMultiThread": {
                 "type": "boolean",
                 "description": "%tds.package.properties.enableMultiThread.description%",
